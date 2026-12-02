@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" style="--accent:#7c3aed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trading Journal (R-Multiples) · Free Open-Source Calculator</title>
+<meta name="description" content="Log trades in R-multiples and see your real expectancy, win rate and profit factor.">
+<meta property="og:title" content="Trading Journal (R-Multiples)">
+<meta property="og:description" content="Log trades in R-multiples and see your real expectancy, win rate and profit factor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/trading-journal-r-multiple/">
+<meta property="og:image" content="https://essa-shakeel.github.io/trading-journal-r-multiple/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/trading-journal-r-multiple/assets/og.png">
+<meta name="theme-color" content="#7c3aed">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#52 · Investing</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/trading-journal-r-multiple">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Trading Journal (R-Multiples)</h1>
+    <p class="lead">Log trades in R-multiples and see your real expectancy, win rate and profit factor.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Trade log</h2>
+      <p class="muted">One row per closed trade. Enter the stop you set at entry: it defines the 1R risk. Tags are comma separated, for example <code>breakout, earnings</code>. The log is saved in this browser only.</p>
+      <div id="trades"></div>
+      <div class="actions">
+        <button type="button" id="export" class="ghost">Export CSV</button>
+        <label class="ghost small file">Import CSV<input type="file" id="import" accept=".csv,text/csv"></label>
+        <button type="button" id="reset" class="ghost">Reset to sample</button>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Equity curve in R</h3>
+      <div class="chart short"><canvas id="chart-r" role="img" aria-label="Line chart of cumulative R after each trade"></canvas></div>
+      <h3>Equity curve in dollars</h3>
+      <div class="chart short"><canvas id="chart-pl" role="img" aria-label="Line chart of cumulative profit or loss in dollars after each trade"></canvas></div>
+      <h3>By tag</h3>
+      <div id="tags"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Each trade is measured in R, the risk you set at entry. For a long, <code>R = (exit - entry) / (entry - stop)</code>. For a short, <code>R = (entry - exit) / (stop - entry)</code>. A loss at the stop is exactly -1R, whatever the position size.</p>
+    <p><strong>Expectancy</strong> is the average R per trade. It is the number that matters most: <code>expectancy = total R / trades</code>. <strong>Profit factor</strong> is gross profit divided by gross loss in dollars, so a value above 1 means you made money overall.</p>
+    <p>Win rate counts trades with R above zero. Average win and average loss are the mean R of winning and losing trades. The equity curves add up R and dollars in trade date order. Tag stats count a trade under every tag it carries.</p>
+    <p>Limits: the stop you enter is taken as given. If you moved it after entry, the R values are wrong. Commissions and slippage are not in the dollar figures. Twelve trades is a small sample, so treat expectancy as a rough guide until you have a few hundred.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/trading-journal-r-multiple">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

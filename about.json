@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Scores each long or short trade in R from its entry, stop and exit",
+    "Win rate, average win and loss in R, expectancy and profit factor",
+    "Longest losing run and net profit or loss in dollars",
+    "Equity curves in R and in dollars, in trade date order",
+    "Stats by tag, saved in your browser, with CSV import and export"
+  ],
+  "how": "R is `(exit - entry) / (entry - stop)` for a long and `(entry - exit) / (stop - entry)` for a short. Expectancy is the mean R per trade. Profit factor is gross dollar profit divided by gross dollar loss.",
+  "topics": ["trading-journal", "r-multiple", "expectancy", "position-sizing"]
+}

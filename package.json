@@ -1,0 +1,14 @@
+{
+  "name": "trading-journal-r-multiple",
+  "version": "1.0.0",
+  "description": "Log trades in R-multiples and see your real expectancy, win rate and profit factor.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/trading-journal-r-multiple/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}
